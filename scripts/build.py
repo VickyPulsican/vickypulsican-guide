@@ -96,6 +96,9 @@ def build_one(repo, tmp, dest):
 
 def main():
     repos = [r for r in find_repos() if SAFE.match(r)]
+    if not repos:                                    # safety: never wipe the site
+        print(f"No repo has the topic '{TOPIC}' - nothing changed.")
+        return
     tmp = tempfile.mkdtemp()
     new = OUT + ".new"
     shutil.rmtree(new, ignore_errors=True)
