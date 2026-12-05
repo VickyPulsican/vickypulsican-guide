@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Collect every guide repo of the owner that has the topic `vickypulsican-guide`
+and lay it out for GitBook (single space in ./guides):
+
+  guides/README.md               home page: list of all guides
+  guides/SUMMARY.md              GitBook sidebar (one group per guide)
+  guides/<repo>/README.md ...    the guide's own Markdown files and images
+
+Runs in GitHub Actions (see .github/workflows/sync.yml). Never edit guides/ by hand:
+it is rebuilt from the guide repos on every run.
+"""
+import json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+
+OWNER = os.environ.get("OWNER", "VickyPulsican")
+TOPIC = os.environ.get("TOPIC", "vickypulsican-guide")
+SELF = os.environ.get("SELF_REPO", "vickypulsican-guide")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guides")
+IMG = re.compile(r"\.(png|jpe?g|gif|svg|webp)$", re.I)
+LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
+SAFE = re.compile(r"^[A-Za-z0-9_.-]+$")
+
+
+def find_repos():
+    """Repo names with the topic. GUIDE_REPOS (comma list) overrides, for local tests."""
+    if os.environ.get("GUIDE_REPOS"):
+        return [r.strip() for r in os.environ["GUIDE_REPOS"].split(",") if r.strip()]
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "guide-sync"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    repos, page = [], 1
+    while True:
+        url = f"https://api.github.com/users/{OWNER}/repos?per_page=100&page={page}&type=owner"
+        data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=headers)))
+        if not data:
+            break
+        for r in data:
+            if TOPIC in r.get("topics", []) and r["name"] != SELF and not r.get("private") and not r.get("archived"):
+                repos.append(r["name"])
+        page += 1
+    return sorted(repos)
+
+
+def first_heading(path, fallback):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if line.startswith("# "):
+                return re.split(r"\s+[—–|]\s+", line[2:].strip())[0]
+    return fallback
+
+
+def fix_links(text, repo, branch):
+    """Links to .md / images stay relative; links to other repo files go to GitHub."""
+    def sub(m):
+        url = m.group(2)
+        if re.match(r"^(https?:|mailto:|#|/)", url):
+            return m.group(0)
+        path = url.split("#")[0]
+        if path.lower().endswith(".md") or IMG.search(path):
+            return m.group(0)
+        return f"{m.group(1)}https://github.com/{OWNER}/{repo}/blob/{branch}/{url}{m.group(3)}"
+    return LINK.sub(sub, text)
+
+
+def build_one(repo, tmp, dest):
+    src = os.path.join(tmp, repo)
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{OWNER}/{repo}.git", src], check=True)
+    branch = subprocess.run(["git", "-C", src, "rev-parse", "--abbrev-ref", "HEAD"],
+                            check=True, capture_output=True, text=True).stdout.strip()
+    pages = []
+    for root, dirs, files in os.walk(src):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        for name in files:
+            rel = os.path.relpath(os.path.join(root, name), src)
+            if name.lower() == "summary.md":
+                continue
+            if name.lower().endswith(".md"):
+                if os.sep in rel:          # only top-level Markdown pages
+                    continue
+                target = os.path.join(dest, rel)
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with open(os.path.join(root, name), encoding="utf-8", errors="replace") as f:
+                    text = f.read()
+                with open(target, "w", encoding="utf-8") as f:
+                    f.write(fix_links(text, repo, branch))
+                pages.append(rel)
+            elif IMG.search(name):
+                target = os.path.join(dest, rel)
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.copy2(os.path.join(root, name), target)
+    if "README.md" not in pages:
+        raise RuntimeError("no README.md")
+    pages.sort(key=lambda p: (p != "README.md", p.lower()))
+    return [(p, "Overview" if p == "README.md" else first_heading(os.path.join(dest, p), p[:-3]))
+            for p in pages], first_heading(os.path.join(dest, "README.md"), repo)
+
+
+def main():
+    repos = [r for r in find_repos() if SAFE.match(r)]
+    tmp = tempfile.mkdtemp()
+    new = OUT + ".new"
+    shutil.rmtree(new, ignore_errors=True)
+    os.makedirs(new)
+    built = []
+    for repo in repos:
+        try:
+            pages, title = build_one(repo, tmp, os.path.join(new, repo))
+            built.append((repo, title, pages))
+            print(f"ok   {repo}: {len(pages)} pages")
+        except Exception as e:                       # one broken guide never blocks the rest
+            shutil.rmtree(os.path.join(new, repo), ignore_errors=True)
+            old = os.path.join(OUT, repo)
+            if os.path.isdir(old):                   # keep the last good copy
+                shutil.copytree(old, os.path.join(new, repo))
+                pages = [(p, "Overview" if p == "README.md" else first_heading(os.path.join(old, p), p))
+                         for p in sorted(os.listdir(old), key=lambda p: (p != "README.md", p)) if p.endswith(".md")]
+                built.append((repo, first_heading(os.path.join(old, "README.md"), repo), pages))
+            print(f"FAIL {repo}: {e}", file=sys.stderr)
+    built.sort(key=lambda b: b[1].lower())
+
+    home = ["# Node Guides", "",
+            "Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican**.", "",
+            "| Guide | Source |", "|---|---|"]
+    home += [f"| [{t}]({r}/README.md) | [GitHub](https://github.com/{OWNER}/{r}) |" for r, t, _ in built]
+    home += ["", "Website: [gl1infra.online](https://gl1infra.online)", ""]
+    with open(os.path.join(new, "README.md"), "w") as f:
+        f.write("\n".join(home))
+
+    summary = ["# Table of contents", "", "* [Node Guides](README.md)", ""]
+    for repo, title, pages in built:
+        summary += [f"## {title}", ""] + [f"* [{t}]({repo}/{p})" for p, t in pages] + [""]
+    with open(os.path.join(new, "SUMMARY.md"), "w") as f:
+        f.write("\n".join(summary))
+
+    # keep GitBook's own files (uploaded assets) if it created any
+    if os.path.isdir(os.path.join(OUT, ".gitbook")):
+        shutil.copytree(os.path.join(OUT, ".gitbook"), os.path.join(new, ".gitbook"))
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.rename(new, OUT)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{len(built)} guide(s) built")
+
+
+if __name__ == "__main__":
+    main()

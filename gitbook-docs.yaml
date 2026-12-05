@@ -1,0 +1,10 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Vicky_Pulsican Docs
+  structure:
+    - type: space
+      key: guides
+      title: Node Guides
+      path: guides
+      content:
+        directory: ./guides
