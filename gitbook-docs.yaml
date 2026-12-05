@@ -4,8 +4,8 @@ site:
   structure:
     - type: space
       key: guides
-      default: true
       title: Node Guides
       path: guides
+      default: true
       content:
         directory: ./guides
