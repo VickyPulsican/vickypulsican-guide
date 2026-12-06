@@ -124,7 +124,7 @@ def main():
             "Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican**.", "",
             "| Guide | Source |", "|---|---|"]
     home += [f"| [{t}]({r}/README.md) | [GitHub](https://github.com/{OWNER}/{r}) |" for r, t, _ in built]
-    home += ["", "Website: [gl1infra.online](https://gl1infra.online)", ""]
+    home += ["", "Website: [vickypulsican.com](https://vickypulsican.com)", ""]
     with open(os.path.join(new, "README.md"), "w") as f:
         f.write("\n".join(home))
 

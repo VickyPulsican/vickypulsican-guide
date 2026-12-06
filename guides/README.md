@@ -6,4 +6,4 @@ Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican
 |---|---|
 | [GenLayer Clarke Validator](genlayer-clarke-validator/README.md) | [GitHub](https://github.com/VickyPulsican/genlayer-clarke-validator) |
 
-Website: [gl1infra.online](https://gl1infra.online)
+Website: [vickypulsican.com](https://vickypulsican.com)
