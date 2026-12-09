@@ -10,6 +10,19 @@
 
 * [Overview](GenesisL1-Infrastructure/README.md)
 
+## GenesisL1 Validator
+
+* [Overview](genesisl1-validator-guide/README.md)
+* [1. Requirements](genesisl1-validator-guide/01-requirements.md)
+* [2. Install](genesisl1-validator-guide/02-install.md)
+* [3. Configure](genesisl1-validator-guide/03-configure.md)
+* [4. Sync and run](genesisl1-validator-guide/04-sync.md)
+* [5. Create the validator](genesisl1-validator-guide/05-validator.md)
+* [6. Public RPC node](genesisl1-validator-guide/06-public-rpc.md)
+* [7. Monitoring](genesisl1-validator-guide/07-monitoring.md)
+* [8. Upgrades](genesisl1-validator-guide/08-upgrades.md)
+* [9. Troubleshooting](genesisl1-validator-guide/09-troubleshooting.md)
+
 ## GenesisL1 Validator Monitor Bot
 
 * [Overview](GenesisL1-validator-monitor-bot/README.md)
