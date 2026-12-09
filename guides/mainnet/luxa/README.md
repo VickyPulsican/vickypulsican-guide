@@ -20,4 +20,8 @@
 | RPC | `https://luxa-rpc.vickypulsican.com` |
 | REST API | `https://luxa-api.vickypulsican.com` |
 
+## Guides
+
+* [LUXA Validator](validator/README.md)
+
 <!-- auto:end -->
