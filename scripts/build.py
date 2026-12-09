@@ -44,25 +44,79 @@ def find_repos():
     return sorted(repos)
 
 
-def load_networks():
+SITE_RAW = "https://raw.githubusercontent.com/VickyPulsican/vickypulsican-site/main/"
+
+
+def load_site():
+    """networks and chains from the website's data.json (single source of truth)"""
     try:
-        url = "https://raw.githubusercontent.com/VickyPulsican/vickypulsican-site/main/data.json"
-        return [n["name"] for n in json.load(urllib.request.urlopen(url, timeout=20)).get("networks", [])]
+        return json.load(urllib.request.urlopen(SITE_RAW + "data.json", timeout=20))
+    except Exception as e:
+        print(f"warn: data.json not loaded: {e}", file=sys.stderr)
+        return {}
+
+
+def fetch(url, dest):
+    try:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with urllib.request.urlopen(url, timeout=20) as r, open(dest, "wb") as f:
+            f.write(r.read())
+        return True
     except Exception:
-        return []
+        return False
+
+
+def norm(x):
+    return re.sub(r"[^a-z0-9]", "", str(x).lower())
+
+
+def short_name(n):
+    return re.sub(r"(?i)\s+network$", "", n)
 
 
 def network_of(repo, title, nets):
-    norm = lambda x: re.sub(r"[^a-z0-9]", "", str(x).lower())
-    short = lambda n: re.sub(r"(?i)\s+network$", "", n)
+    """the data.json network a guide belongs to: by repo topic, else by a network name in the title"""
     topics = {norm(t) for t in TOPICS.get(repo, [])}
     for n in nets:
-        if {norm(n), norm(short(n))} & topics:
-            return short(n)
-    for n in sorted(nets, key=len, reverse=True):
-        if norm(short(n)) and norm(short(n)) in norm(title):
-            return short(n)
-    return "Other"
+        if {norm(n["name"]), norm(short_name(n["name"]))} & topics:
+            return n
+    for n in sorted(nets, key=lambda n: len(n["name"]), reverse=True):
+        if norm(short_name(n["name"])) and norm(short_name(n["name"])) in norm(title):
+            return n
+    return None
+
+
+def slug(n):
+    return re.sub(r"[^a-z0-9]+", "-", n["name"].lower()).strip("-")
+
+
+SOCIAL = [("web", "Website"), ("x", "X"), ("telegram", "Telegram"), ("discord", "Discord")]
+
+
+def network_page(n, chain, guides, logo_ok):
+    out = []
+    if logo_ok:
+        out += [f'<p align="center"><img src="logos/{slug(n)}.png" width="96" alt="{n["name"]}"></p>', ""]
+    out += [f"# {short_name(n['name'])}", "", f"**{n.get('role', 'Validator')}** · {n.get('type', '').capitalize()}", ""]
+    rows = []
+    if chain and chain.get("id"):
+        rows.append(("Chain", f"`{chain['id']}`"))
+    if n.get("commission") and n["commission"] not in ("-", "—"):
+        rows.append(("Commission", n["commission"]))
+    if n.get("stake") and n["stake"] != "none":
+        rows.append(("Stake", f"[Delegate to Vicky_Pulsican]({n['stake']})"))
+    links = " · ".join(f"[{label}]({n['links'][k]})" for k, label in SOCIAL if (n.get("links") or {}).get(k))
+    if links:
+        rows.append(("Links", links))
+    if rows:
+        out += ["| | |", "|---|---|"] + [f"| {a} | {b} |" for a, b in rows] + [""]
+    if chain and chain.get("endpoints"):
+        out += ["## Public endpoints", "", "| Service | Endpoint |", "|---|---|"]
+        out += [f"| {k} | `{v}` |" for k, v in chain["endpoints"]] + [""]
+    if guides:
+        out += ["## Guides", ""] + [f"* [{t}](../{r}/README.md)" for r, t, _ in guides] + [""]
+    out += [f"More on [vickypulsican.com](https://vickypulsican.com)", ""]
+    return "\n".join(out)
 
 
 def first_heading(path, fallback):
@@ -148,31 +202,59 @@ def main():
             print(f"FAIL {repo}: {e}", file=sys.stderr)
     built.sort(key=lambda b: b[1].lower())
 
-    nets = load_networks()
-    groups = {}
+    site = load_site()
+    nets = site.get("networks", [])
+    chains = {c.get("name"): c for c in (site.get("chains") or {}).values()} if isinstance(site.get("chains"), dict) else {}
+    by_net, other = {}, []
     for repo, title, pages in built:
-        groups.setdefault(network_of(repo, title, nets), []).append((repo, title, pages))
-    order = sorted(groups, key=lambda g: (g == "Other", g.lower()))
-    for g in order:   # multi-page guides first, then by title
-        groups[g].sort(key=lambda b: (len(b[2]) == 1, b[1].lower()))
+        n = network_of(repo, title, nets)
+        (by_net.setdefault(n["name"], []) if n else other).append((repo, title, pages))
+    for g in by_net.values():          # multi-page guides first, then by title
+        g.sort(key=lambda b: (len(b[2]) == 1, b[1].lower()))
 
-    home = ["# Node Guides", "",
-            "Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican**.", ""]
-    for g in order:
-        home += [f"## {g}", "", "| Guide | Source |", "|---|---|"]
-        home += [f"| [{t}]({r}/README.md) | [GitHub](https://github.com/{OWNER}/{r}) |" for r, t, _ in groups[g]]
-        home += [""]
-    home += ["Website: [vickypulsican.com](https://vickypulsican.com)", ""]
+    # network pages (one per data.json network, guides nested under it)
+    groups = {"mainnet": [], "testnet": []}
+    for n in sorted(nets, key=lambda n: n["name"].lower()):
+        logo_ok = bool(n.get("logo")) and fetch(SITE_RAW + n["logo"], os.path.join(new, "networks", "logos", slug(n) + ".png"))
+        os.makedirs(os.path.join(new, "networks"), exist_ok=True)
+        with open(os.path.join(new, "networks", slug(n) + ".md"), "w") as f:
+            f.write(network_page(n, chains.get(n["name"]), by_net.get(n["name"], []), logo_ok))
+        groups.setdefault(str(n.get("type", "mainnet")).lower(), []).append(n)
+
+    # home page from the editable template
+    fetch(SITE_RAW + "avatar.png", os.path.join(new, "images", "avatar.png"))
+    lines = []
+    for typ in ("mainnet", "testnet"):
+        if groups.get(typ):
+            lines += [f"**{typ.capitalize()}**", ""]
+            for n in groups[typ]:
+                stake = f" · [Stake]({n['stake']})" if n.get("stake") and n["stake"] != "none" else ""
+                lines.append(f"* [{short_name(n['name'])}](networks/{slug(n)}.md) · {n.get('role', '')}{stake}")
+            lines.append("")
+    tpl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "home.md")
+    tpl = open(tpl_path).read() if os.path.exists(tpl_path) else "# Node Guides\n\n{{NETWORKS}}\n"
     with open(os.path.join(new, "README.md"), "w") as f:
-        f.write("\n".join(home))
+        f.write(tpl.replace("{{NETWORKS}}", "\n".join(lines).strip()))
 
-    # sidebar: one group per network, one line per guide, steps nested (collapsed) under it
-    summary = ["# Table of contents", "", "* [Node Guides](README.md)", ""]
-    for g in order:
-        summary += [f"## {g}", ""]
-        for repo, title, pages in groups[g]:
-            summary.append(f"* [{title}]({repo}/README.md)")
-            summary += [f"  * [{t}]({repo}/{p})" for p, t in pages if p != "README.md"]
+    # sidebar like UTSA: MAINNET / TESTNET groups, one folder per network, guides and steps nested
+    summary = ["# Table of contents", "", "* [Vicky_Pulsican](README.md)", ""]
+    def guide_lines(repo, title, pages, ind):
+        out = [f"{ind}* [{title}]({repo}/README.md)"]
+        out += [f"{ind}  * [{t}]({repo}/{p})" for p, t in pages if p != "README.md"]
+        return out
+    for typ in ("mainnet", "testnet"):
+        if not groups.get(typ):
+            continue
+        summary += [f"## {typ.capitalize()}", ""]
+        for n in groups[typ]:
+            summary.append(f"* [{short_name(n['name'])}](networks/{slug(n)}.md)")
+            for repo, title, pages in by_net.get(n["name"], []):
+                summary += guide_lines(repo, title, pages, "  ")
+        summary.append("")
+    if other:
+        summary += ["## Other guides", ""]
+        for repo, title, pages in sorted(other, key=lambda b: b[1].lower()):
+            summary += guide_lines(repo, title, pages, "")
         summary.append("")
     with open(os.path.join(new, "SUMMARY.md"), "w") as f:
         f.write("\n".join(summary))
