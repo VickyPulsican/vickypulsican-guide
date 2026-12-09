@@ -1,6 +1,6 @@
 # 7. Monitoring (Telegram)
 
-[`scripts/genlayer_monitor.sh`](https://github.com/VickyPulsican/genlayer-clarke-validator/blob/main/scripts/genlayer_monitor.sh) checks the node every 5 minutes and sends:
+[`scripts/genlayer_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/testnet/genlayer/clarke-validator/scripts/genlayer_monitor.sh) checks the node every 5 minutes and sends:
 
 - 🚨 **ALERT** — when a problem starts or changes
 - ✅ **RECOVERED** — when everything is healthy again
