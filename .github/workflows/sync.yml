@@ -2,7 +2,7 @@ name: Sync guides
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes
+    - cron: "7,37 * * * *"     # twice an hour, off-peak minutes (GitHub drops busy :00/:30 runs)
   workflow_dispatch:          # "Run workflow" button for an instant sync
   push:
     paths: ["scripts/**", ".github/workflows/**"]
