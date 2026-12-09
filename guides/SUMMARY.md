@@ -2,6 +2,14 @@
 
 * [Node Guides](README.md)
 
+## API Watchtower
+
+* [Overview](api-watchtower/README.md)
+
+## GenesisL1 Infrastructure
+
+* [Overview](GenesisL1-Infrastructure/README.md)
+
 ## GenesisL1 Validator Monitor Bot
 
 * [Overview](GenesisL1-validator-monitor-bot/README.md)
