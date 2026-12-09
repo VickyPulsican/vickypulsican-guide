@@ -45,6 +45,9 @@ def first_heading(path, fallback):
         for line in f:
             if line.startswith("# "):
                 return re.split(r"\s+[—–|]\s+", line[2:].strip())[0]
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", line, re.I)   # README with an HTML title
+            if m and re.sub(r"<[^>]+>", "", m.group(1)).strip():
+                return re.split(r"\s+[—–|]\s+", re.sub(r"<[^>]+>", "", m.group(1)).strip())[0]
     return fallback
 
 
