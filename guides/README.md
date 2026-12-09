@@ -1,20 +1,39 @@
-# Node Guides
+<p align="center"><img src="images/avatar.png" width="200" alt="Vicky_Pulsican"></p>
 
-Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican**.
+# Vicky_Pulsican
 
-## GenesisL1
+**Independent multi-chain validator and infrastructure provider.**
 
-| Guide | Source |
-|---|---|
-| [GenesisL1 Validator](genesisl1-validator-guide/README.md) | [GitHub](https://github.com/VickyPulsican/genesisl1-validator-guide) |
-| [API Watchtower](api-watchtower/README.md) | [GitHub](https://github.com/VickyPulsican/api-watchtower) |
-| [GenesisL1 Infrastructure](GenesisL1-Infrastructure/README.md) | [GitHub](https://github.com/VickyPulsican/GenesisL1-Infrastructure) |
-| [GenesisL1 Validator Monitor Bot](GenesisL1-validator-monitor-bot/README.md) | [GitHub](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot) |
+We run validators on mainnets and testnets, operate public RPC / API / EVM endpoints, and publish tested step-by-step guides for node operators and communities.
 
-## GenLayer
+We are open to long-term cooperation, early testnets, genesis validator programs and infrastructure partnerships.
 
-| Guide | Source |
-|---|---|
-| [GenLayer Clarke Validator](genlayer-clarke-validator/README.md) | [GitHub](https://github.com/VickyPulsican/genlayer-clarke-validator) |
+## What we provide
 
-Website: [vickypulsican.com](https://vickypulsican.com)
+* Validator operations
+* Public RPC / API / EVM endpoints
+* Monitoring and alerting tools
+* Technical guides and documentation
+* Community and ecosystem support
+
+## Networks
+
+**Mainnet**
+
+* [GenesisL1](networks/genesisl1.md) · Validator + 2 public RPC · [Stake](https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2)
+* [LUXA](networks/luxa-network.md) · Validator + public RPC · [Stake](https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77)
+* [MuCoin](networks/mucoin.md) · Validator · [Stake](https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm)
+* [NexaRail](networks/nexarail.md) · Validator
+* [Redbelly](networks/redbelly.md) · Node operator
+
+**Testnet**
+
+* [Atlas DePIN](networks/atlas-depin.md) · Validator
+* [GenLayer](networks/genlayer.md) · Clarke testnet validator
+* [Gno.land](networks/gno-land.md) · Validator
+* [Worrell](networks/worrell.md) · Genesis validator
+
+## Links
+
+* Website: [vickypulsican.com](https://vickypulsican.com)
+* GitHub: [VickyPulsican](https://github.com/VickyPulsican)
