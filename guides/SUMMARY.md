@@ -2,14 +2,6 @@
 
 * [Node Guides](README.md)
 
-## GenLayer Clarke Validator
+## GenesisL1 Validator Monitor Bot
 
-* [Overview](genlayer-clarke-validator/README.md)
-* [1. Requirements](genlayer-clarke-validator/01-requirements.md)
-* [2. Wallet & stake](genlayer-clarke-validator/02-wallet.md)
-* [3. Install](genlayer-clarke-validator/03-install.md)
-* [4. Configure](genlayer-clarke-validator/04-config.md)
-* [5. Run](genlayer-clarke-validator/05-run.md)
-* [6. LLM providers](genlayer-clarke-validator/06-llm.md)
-* [7. Monitoring (Telegram)](genlayer-clarke-validator/07-monitoring.md)
-* [8. Troubleshooting](genlayer-clarke-validator/08-troubleshooting.md)
+* [Overview](GenesisL1-validator-monitor-bot/README.md)

@@ -4,6 +4,6 @@ Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican
 
 | Guide | Source |
 |---|---|
-| [GenLayer Clarke Validator](genlayer-clarke-validator/README.md) | [GitHub](https://github.com/VickyPulsican/genlayer-clarke-validator) |
+| [GenesisL1 Validator Monitor Bot](GenesisL1-validator-monitor-bot/README.md) | [GitHub](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot) |
 
 Website: [vickypulsican.com](https://vickypulsican.com)
