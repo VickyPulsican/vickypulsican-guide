@@ -20,6 +20,9 @@ LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
 SAFE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 
+TOPICS = {}          # repo -> its GitHub topics (to group guides by network)
+
+
 def find_repos():
     """Repo names with the topic. GUIDE_REPOS (comma list) overrides, for local tests."""
     if os.environ.get("GUIDE_REPOS"):
@@ -36,8 +39,30 @@ def find_repos():
         for r in data:
             if TOPIC in r.get("topics", []) and r["name"] != SELF and not r.get("private") and not r.get("archived"):
                 repos.append(r["name"])
+                TOPICS[r["name"]] = r.get("topics", [])
         page += 1
     return sorted(repos)
+
+
+def load_networks():
+    try:
+        url = "https://raw.githubusercontent.com/VickyPulsican/vickypulsican-site/main/data.json"
+        return [n["name"] for n in json.load(urllib.request.urlopen(url, timeout=20)).get("networks", [])]
+    except Exception:
+        return []
+
+
+def network_of(repo, title, nets):
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", str(x).lower())
+    short = lambda n: re.sub(r"(?i)\s+network$", "", n)
+    topics = {norm(t) for t in TOPICS.get(repo, [])}
+    for n in nets:
+        if {norm(n), norm(short(n))} & topics:
+            return short(n)
+    for n in sorted(nets, key=len, reverse=True):
+        if norm(short(n)) and norm(short(n)) in norm(title):
+            return short(n)
+    return "Other"
 
 
 def first_heading(path, fallback):
@@ -123,17 +148,32 @@ def main():
             print(f"FAIL {repo}: {e}", file=sys.stderr)
     built.sort(key=lambda b: b[1].lower())
 
+    nets = load_networks()
+    groups = {}
+    for repo, title, pages in built:
+        groups.setdefault(network_of(repo, title, nets), []).append((repo, title, pages))
+    order = sorted(groups, key=lambda g: (g == "Other", g.lower()))
+    for g in order:   # multi-page guides first, then by title
+        groups[g].sort(key=lambda b: (len(b[2]) == 1, b[1].lower()))
+
     home = ["# Node Guides", "",
-            "Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican**.", "",
-            "| Guide | Source |", "|---|---|"]
-    home += [f"| [{t}]({r}/README.md) | [GitHub](https://github.com/{OWNER}/{r}) |" for r, t, _ in built]
-    home += ["", "Website: [vickypulsican.com](https://vickypulsican.com)", ""]
+            "Tested step-by-step guides for running nodes and validators, by **Vicky_Pulsican**.", ""]
+    for g in order:
+        home += [f"## {g}", "", "| Guide | Source |", "|---|---|"]
+        home += [f"| [{t}]({r}/README.md) | [GitHub](https://github.com/{OWNER}/{r}) |" for r, t, _ in groups[g]]
+        home += [""]
+    home += ["Website: [vickypulsican.com](https://vickypulsican.com)", ""]
     with open(os.path.join(new, "README.md"), "w") as f:
         f.write("\n".join(home))
 
+    # sidebar: one group per network, one line per guide, steps nested (collapsed) under it
     summary = ["# Table of contents", "", "* [Node Guides](README.md)", ""]
-    for repo, title, pages in built:
-        summary += [f"## {title}", ""] + [f"* [{t}]({repo}/{p})" for p, t in pages] + [""]
+    for g in order:
+        summary += [f"## {g}", ""]
+        for repo, title, pages in groups[g]:
+            summary.append(f"* [{title}]({repo}/README.md)")
+            summary += [f"  * [{t}]({repo}/{p})" for p, t in pages if p != "README.md"]
+        summary.append("")
     with open(os.path.join(new, "SUMMARY.md"), "w") as f:
         f.write("\n".join(summary))
 
