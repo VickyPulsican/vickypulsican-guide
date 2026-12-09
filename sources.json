@@ -1,0 +1,7 @@
+{
+  "GenesisL1": {
+    "monitor-bot": "GenesisL1-validator-monitor-bot",
+    "api-watchtower": "api-watchtower",
+    "infrastructure": "GenesisL1-Infrastructure"
+  }
+}

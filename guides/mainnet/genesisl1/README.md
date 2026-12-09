@@ -1,12 +1,14 @@
-<p align="center"><img src="logos/genesisl1.png" width="96" alt="GenesisL1"></p>
+<p align="center"><img src="logo.png" width="96" alt=""></p>
 
 # GenesisL1
 
-**Validator + 2 public RPC** · Mainnet
+<!-- auto:start -->
+<!-- this block is updated automatically from the website data; write your own text below it -->
 
 | | |
 |---|---|
 | Chain | `genesis_29-2 · EVM chain ID 29` |
+| Role | Validator + 2 public RPC |
 | Commission | 5% |
 | Stake | [Delegate to Vicky_Pulsican](https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2) |
 | Links | [Website](https://genesisl1.com) · [X](https://x.com/genesis_L1) · [Telegram](https://t.me/Genesis_L1) |
@@ -23,9 +25,9 @@
 
 ## Guides
 
-* [GenesisL1 Validator](../genesisl1-validator-guide/README.md)
-* [API Watchtower](../api-watchtower/README.md)
-* [GenesisL1 Infrastructure](../GenesisL1-Infrastructure/README.md)
-* [GenesisL1 Validator Monitor Bot](../GenesisL1-validator-monitor-bot/README.md)
+* [GenesisL1 Validator](validator/README.md)
+* [API Watchtower](api-watchtower/README.md)
+* [GenesisL1 Infrastructure](infrastructure/README.md)
+* [GenesisL1 Validator Monitor Bot](monitor-bot/README.md)
 
-More on [vickypulsican.com](https://vickypulsican.com)
+<!-- auto:end -->

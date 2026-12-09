@@ -20,18 +20,18 @@ We are open to long-term cooperation, early testnets, genesis validator programs
 
 **Mainnet**
 
-* [GenesisL1](networks/genesisl1.md) · Validator + 2 public RPC · [Stake](https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2)
-* [LUXA](networks/luxa-network.md) · Validator + public RPC · [Stake](https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77)
-* [MuCoin](networks/mucoin.md) · Validator · [Stake](https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm)
-* [NexaRail](networks/nexarail.md) · Validator
-* [Redbelly](networks/redbelly.md) · Node operator
+* [GenesisL1](mainnet/genesisl1/README.md) · Validator + 2 public RPC · [Stake](https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2)
+* [LUXA](mainnet/luxa/README.md) · Validator + public RPC · [Stake](https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77)
+* [MuCoin](mainnet/mucoin/README.md) · Validator · [Stake](https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm)
+* [NexaRail](mainnet/nexarail/README.md) · Validator
+* [Redbelly](mainnet/redbelly/README.md) · Node operator
 
 **Testnet**
 
-* [Atlas DePIN](networks/atlas-depin.md) · Validator
-* [GenLayer](networks/genlayer.md) · Clarke testnet validator
-* [Gno.land](networks/gno-land.md) · Validator
-* [Worrell](networks/worrell.md) · Genesis validator
+* [Atlas DePIN](testnet/atlas-depin/README.md) · Validator
+* [GenLayer](testnet/genlayer/README.md) · Clarke testnet validator
+* [Gno.land](testnet/gno-land/README.md) · Validator
+* [Worrell](testnet/worrell/README.md) · Genesis validator
 
 ## Links
 

@@ -1,3 +1,5 @@
+> Synced from the [api-watchtower](https://github.com/VickyPulsican/api-watchtower) repository. Edit it there.
+
 # API Watchtower
 
 An open-source uptime monitor for public GenesisL1 API nodes (RPC, REST, EVM, WebSocket, gRPC). It checks them **from the

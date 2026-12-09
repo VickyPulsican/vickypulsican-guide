@@ -1,3 +1,5 @@
+> Synced from the [GenesisL1-validator-monitor-bot](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot) repository. Edit it there.
+
 <p align="center">
   <img src="genesisl1-logo.png" width="180">
 </p>

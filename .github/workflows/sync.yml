@@ -5,7 +5,7 @@ on:
     - cron: "7,37 * * * *"     # twice an hour, off-peak minutes (GitHub drops busy :00/:30 runs)
   workflow_dispatch:          # "Run workflow" button for an instant sync
   push:
-    paths: ["scripts/**", ".github/workflows/**"]
+    paths: ["scripts/**", ".github/workflows/**", "guides/**", "templates/**", "sources.json"]
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build guides from repos with topic vickypulsican-guide
+      - name: Update network pages, code repo copies, home and sidebar
         run: python3 scripts/build.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

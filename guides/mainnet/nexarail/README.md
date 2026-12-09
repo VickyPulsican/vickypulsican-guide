@@ -1,0 +1,14 @@
+<p align="center"><img src="logo.png" width="96" alt=""></p>
+
+# NexaRail
+
+<!-- auto:start -->
+<!-- this block is updated automatically from the website data; write your own text below it -->
+
+| | |
+|---|---|
+| Role | Validator |
+| Commission | 10% |
+| Links | [Discord](https://discord.gg/F27gVHqeMH) |
+
+<!-- auto:end -->
