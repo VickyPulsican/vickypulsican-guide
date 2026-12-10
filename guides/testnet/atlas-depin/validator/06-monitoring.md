@@ -21,34 +21,31 @@ atlasd q slashing signing-info $(atlasd comet show-validator) -o json | jq -r '.
 
 ## Telegram monitor
 
-[`scripts/validator_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/testnet/atlas-depin/validator/scripts/validator_monitor.sh) reports sync, peers, bonded / jailed, missed blocks, stake, balance and disk. With a 100-block window, run it **every minute** and only report problems:
+This is the same bot we run on our own node (**Atlas DePIN Monitor**), published without our token and addresses. [`scripts/atlas_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/testnet/atlas-depin/validator/scripts/atlas_monitor.sh) sends a report every 5 minutes: service status, sync, local vs network height, peers, bonded / jailed, voting power, missed blocks, RAM / CPU / disk, node storage and version.
+
+All settings live in an env file, so the script itself holds no secrets:
 
 ```bash
-nano /root/validator_monitor.sh          # paste scripts/validator_monitor.sh
-chmod +x /root/validator_monitor.sh
+sudo apt install -y jq curl
+nano /root/atlas_monitor.sh                # paste scripts/atlas_monitor.sh
+chmod +x /root/atlas_monitor.sh
 
-cat > /root/validator_monitor.env << 'ENV'
+cat > /root/atlas_monitor.env << 'ENV'
 BOT_TOKEN=123456:your-telegram-bot-token
 CHAT_ID=your-chat-id
-NAME="Atlas DePIN"
-BIN=/root/go/bin/atlasd
-HOME_DIR=/root/.atlas
-SERVICE=atlasd
+VALOPER=atlvaloper1...
 LOCAL_RPC=http://127.0.0.1:26657
 REMOTE_RPC=
-VALOPER=atlvaloper1...
-WALLET=atl1...
-DENOM=uatl
-SYMBOL=ATL
-WINDOW=100
-MISSED_ALERT=10
-LAG_ALERT=10
-ALWAYS_REPORT=0
+SERVICE=atlasd
+BIN=/root/go/bin/atlasd
+HOME_DIR=/root/.atlas
 ENV
-chmod 600 /root/validator_monitor.env
+chmod 600 /root/atlas_monitor.env
 
-ALWAYS_REPORT=1 /root/validator_monitor.sh      # test: a message should arrive
-(crontab -l 2>/dev/null; echo '* * * * * /root/validator_monitor.sh >> /var/log/validator_monitor.log 2>&1') | crontab -
+/root/atlas_monitor.sh                     # test: a message should arrive
+(crontab -l 2>/dev/null; echo '*/5 * * * * /root/atlas_monitor.sh >> /var/log/atlas_monitor.log 2>&1') | crontab -
 ```
 
-Set `REMOTE_RPC` to any public Atlas RPC you trust to also get "blocks behind" alerts.
+Change `LOCAL_RPC`, `BIN` and `HOME_DIR` if your node uses other ports or paths. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).
+
+With a 100-block slashing window, also watch the missed-blocks line closely, or run the bot every minute (`* * * * *`).

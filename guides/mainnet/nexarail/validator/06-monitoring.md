@@ -19,33 +19,31 @@ curl -s localhost:26657/net_info | jq -r .result.n_peers
 
 ## Telegram monitor
 
-[`scripts/validator_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/mainnet/nexarail/validator/scripts/validator_monitor.sh) reports sync, peers, bonded / jailed, missed blocks, stake, wallet balance and disk every 5 minutes, and sends an alert when something is wrong. Settings live in a separate env file, so the script itself holds no secrets.
+This is the same bot we run on our own node (**NexaRail Validator Stats**), published without our token and addresses. [`scripts/nexarail_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/mainnet/nexarail/validator/scripts/nexarail_monitor.sh) sends a report every 5 minutes: node and validator status, stake, commission, missed blocks, outstanding rewards and commission, wallet balance, chain vs node height, RAM / CPU / disk and uptime.
+
+All settings live in an env file, so the script itself holds no secrets:
 
 ```bash
 sudo apt install -y jq curl
-nano /root/validator_monitor.sh          # paste scripts/validator_monitor.sh
-chmod +x /root/validator_monitor.sh
+nano /root/nexarail_monitor.sh                # paste scripts/nexarail_monitor.sh
+chmod +x /root/nexarail_monitor.sh
 
-cat > /root/validator_monitor.env << 'ENV'
+cat > /root/nexarail_monitor.env << 'ENV'
 BOT_TOKEN=123456:your-telegram-bot-token
 CHAT_ID=your-chat-id
-NAME="NexaRail"
-BIN=/root/go/bin/nexaraild
-HOME_DIR=/root/.nexarail
-SERVICE=nexaraild
-LOCAL_RPC=http://127.0.0.1:26657
-REMOTE_RPC=http://5.161.72.48:26657
 VALOPER=nxrvaloper1...
 WALLET=nxr1...
-DENOM=unxrl
-SYMBOL=NXRL
-WINDOW=10000
-MISSED_ALERT=500
+LOCAL_RPC=http://127.0.0.1:26657
+REMOTE_RPC=https://m-nexarail.rpc.utsa.tech
+REST_API=https://m-nexarail.api.utsa.tech
+SERVICE=nexaraild
+HOME_DIR=/root/.nexarail
+BIN=/root/go/bin/nexaraild
 ENV
-chmod 600 /root/validator_monitor.env
+chmod 600 /root/nexarail_monitor.env
 
-/root/validator_monitor.sh               # test: a message should arrive
-(crontab -l 2>/dev/null; echo '*/5 * * * * /root/validator_monitor.sh >> /var/log/validator_monitor.log 2>&1') | crontab -
+/root/nexarail_monitor.sh                     # test: a message should arrive
+(crontab -l 2>/dev/null; echo '*/5 * * * * /root/nexarail_monitor.sh >> /var/log/nexarail_monitor.log 2>&1') | crontab -
 ```
 
-Set `ALWAYS_REPORT=0` in the env file to get messages only when something is wrong. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).
+Change `LOCAL_RPC`, `BIN` and `HOME_DIR` if your node uses other ports or paths. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).

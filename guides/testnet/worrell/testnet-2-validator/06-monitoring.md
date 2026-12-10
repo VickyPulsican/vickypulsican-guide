@@ -21,30 +21,29 @@ worrelld q slashing signing-info $(worrelld comet show-validator) -o json | jq -
 
 ## Telegram monitor
 
-[`scripts/validator_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/testnet/worrell/testnet-2-validator/scripts/validator_monitor.sh) reports sync, peers, bonded / jailed, missed blocks, stake, balance and disk every 5 minutes, and alerts on problems.
+This is the same bot we run on our own node (**Worrell TESTNET-2 Monitor**), published without our token and addresses. [`scripts/worrell_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/testnet/worrell/testnet-2-validator/scripts/worrell_monitor.sh) sends a report every 5 minutes: service status, sync, local vs network height, validator status, missed blocks, stake, voting power, commission, peers, RAM / CPU / disk, uptime and version.
+
+All settings live in an env file, so the script itself holds no secrets:
 
 ```bash
-nano /root/validator_monitor.sh          # paste scripts/validator_monitor.sh
-chmod +x /root/validator_monitor.sh
+sudo apt install -y jq curl
+nano /root/worrell_monitor.sh                # paste scripts/worrell_monitor.sh
+chmod +x /root/worrell_monitor.sh
 
-cat > /root/validator_monitor.env << 'ENV'
+cat > /root/worrell_monitor.env << 'ENV'
 BOT_TOKEN=123456:your-telegram-bot-token
 CHAT_ID=your-chat-id
-NAME="Worrell T2"
-BIN=/root/go/bin/worrelld
-HOME_DIR=/root/.worrell
-SERVICE=worrelld
-LOCAL_RPC=http://127.0.0.1:26657
-REMOTE_RPC=https://worrell-rpc-t2.crptcpchk.com
 VALOPER=worrellvaloper1...
-WALLET=worrell1...
-DENOM=uworrell
-SYMBOL=WORRELL
-WINDOW=10000
-MISSED_ALERT=500
+HOME_DIR=/root/.worrell
+BIN=/root/go/bin/worrelld
+LOCAL_RPC=http://127.0.0.1:26657
+REMOTE_RPC=https://worrell-testnet2-api.bonynode.online
+SERVICE=worrelld
 ENV
-chmod 600 /root/validator_monitor.env
+chmod 600 /root/worrell_monitor.env
 
-/root/validator_monitor.sh               # test: a message should arrive
-(crontab -l 2>/dev/null; echo '*/5 * * * * /root/validator_monitor.sh >> /var/log/validator_monitor.log 2>&1') | crontab -
+/root/worrell_monitor.sh                     # test: a message should arrive
+(crontab -l 2>/dev/null; echo '*/5 * * * * /root/worrell_monitor.sh >> /var/log/worrell_monitor.log 2>&1') | crontab -
 ```
+
+Change `LOCAL_RPC`, `BIN` and `HOME_DIR` if your node uses other ports or paths. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).

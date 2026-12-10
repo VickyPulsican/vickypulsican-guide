@@ -22,34 +22,30 @@ curl -s localhost:26657/net_info | jq -r .result.n_peers
 
 ## Telegram monitor
 
-[`scripts/validator_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/mainnet/mucoin/validator/scripts/validator_monitor.sh) reports sync, peers, bonded / jailed, missed blocks, stake, balance and disk. With a 100-block window, run it **every minute**.
+This is the same bot we run on our own node (**MuCoin Node Monitor**), published without our token and addresses. [`scripts/mucoin_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/mainnet/mucoin/validator/scripts/mucoin_monitor.sh) sends a report every 5 minutes: service status, sync, local vs network height, peers, RAM / CPU / disk, uptime, moniker and version.
+
+All settings live in an env file, so the script itself holds no secrets:
 
 ```bash
-nano /root/validator_monitor.sh          # paste scripts/validator_monitor.sh
-chmod +x /root/validator_monitor.sh
+sudo apt install -y jq curl
+nano /root/mucoin_monitor.sh                # paste scripts/mucoin_monitor.sh
+chmod +x /root/mucoin_monitor.sh
 
-cat > /root/validator_monitor.env << 'ENV'
+cat > /root/mucoin_monitor.env << 'ENV'
 BOT_TOKEN=123456:your-telegram-bot-token
 CHAT_ID=your-chat-id
-NAME="MuCoin"
-BIN=/root/go/bin/mucoind
-HOME_DIR=/root/.mucoin
-SERVICE=mucoind
 LOCAL_RPC=http://127.0.0.1:26657
 REMOTE_RPC=https://rpc.mucoin.org
-VALOPER=mucvaloper1...
-WALLET=muc1...
-DENOM=umuc
-SYMBOL=MUC
-WINDOW=100
-MISSED_ALERT=10
-LAG_ALERT=5
-ALWAYS_REPORT=0
+SERVICE=mucoind
+BIN=/root/go/bin/mucoind
+HOME_DIR=/root/.mucoin
 ENV
-chmod 600 /root/validator_monitor.env
+chmod 600 /root/mucoin_monitor.env
 
-ALWAYS_REPORT=1 /root/validator_monitor.sh      # test: a message should arrive
-(crontab -l 2>/dev/null; echo '* * * * * /root/validator_monitor.sh >> /var/log/validator_monitor.log 2>&1') | crontab -
+/root/mucoin_monitor.sh                     # test: a message should arrive
+(crontab -l 2>/dev/null; echo '*/5 * * * * /root/mucoin_monitor.sh >> /var/log/mucoin_monitor.log 2>&1') | crontab -
 ```
 
-`ALWAYS_REPORT=0` sends a message only when something is wrong (good for a 1-minute check).
+Change `LOCAL_RPC`, `BIN` and `HOME_DIR` if your node uses other ports or paths. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).
+
+The MuCoin bot reports node health. For validator status use the quick checks above; with a 100-block window, check missed blocks often.
