@@ -2,6 +2,18 @@
 
 A validator is only as good as how fast you notice a problem. GenesisL1 jails a validator for downtime, so alerts must reach your phone within minutes.
 
+## Slashing (live parameters, checked 2026-12-11)
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `signed_blocks_window` | 10,000 blocks | the window downtime is measured over |
+| `min_signed_per_window` | 50% | miss more than 5,000 of the last 10,000 → jailed |
+| `downtime_jail_duration` | 30 minutes | minimum time in jail |
+| `slash_fraction_downtime` | 0.01% | stake lost for downtime |
+| `slash_fraction_double_sign` | 5% | plus a permanent tombstone |
+
+Check the live values any time: `genesisd q slashing params`. Never run the same `priv_validator_key.json` on two servers.
+
 ## Telegram alerts
 
 Our open-source bot checks the node, the validator status and missed blocks, and messages you on Telegram:

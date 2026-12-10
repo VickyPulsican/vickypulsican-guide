@@ -25,7 +25,7 @@ Atlas DePIN is a storage network: the chain settles storage subscriptions, proof
 7. [Updates](07-updates.md)
 8. [Troubleshooting](08-troubleshooting.md)
 
-> **Downtime is expensive on Atlas.** The slashing window is only **100 blocks** (~8 minutes at 5 s): miss more than half, about **4 minutes offline**, and the validator is jailed and loses **1%**. Read [step 6](06-monitoring.md) before you go live.
+> **Downtime on Atlas:** the validator must sign at least **5%** of the last **10,000 blocks** (~14 hours at 5 s). Only a long outage (about 13 hours) jails it, for **1 hour**, with a tiny 0.001% slash. Double signing still costs **5%** and a tombstone. Details in [step 6](06-monitoring.md).
 
 ---
 

@@ -8,6 +8,6 @@
 | No peers | firewall or peers | `ufw allow 26656/tcp`, check `persistent_peers` |
 | `insufficient fees` | gas price too low | `--gas-prices 0.0025umuc` |
 | `commission rate too low` | below network minimum | use at least `0.05` |
-| Jailed | downtime | fix the node, wait 600 s, then `mucoind tx slashing unjail --from wallet --chain-id mucoin-1 --gas auto --gas-adjustment 1.5 --gas-prices 0.0025umuc -y` |
+| Jailed | more than 100 missed of the last 2,000 blocks | fix the node, wait 600 s, then `mucoind tx slashing unjail --from wallet --chain-id mucoin-1 --gas auto --gas-adjustment 1.5 --gas-prices 0.0025umuc -y` |
 
 Logs: `journalctl -u mucoind -n 100 -o cat`

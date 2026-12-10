@@ -1,16 +1,16 @@
 # 6. Monitoring
 
-## Slashing (genesis parameters)
+## Slashing (live parameters, checked 2026-12-11)
 
 | Parameter | Value | Meaning |
 |---|---|---|
-| `signed_blocks_window` | 100 blocks | ~8 minutes at 5 s |
-| `min_signed_per_window` | 50% | miss more than 50 → jailed |
-| `downtime_jail_duration` | 600 s | minimum time in jail |
-| `slash_fraction_downtime` | 1% | stake lost for downtime |
+| `signed_blocks_window` | 10,000 blocks | ~14 hours at 5 s |
+| `min_signed_per_window` | 5% | sign at least 500 of the last 10,000 |
+| `downtime_jail_duration` | 1 hour | minimum time in jail |
+| `slash_fraction_downtime` | 0.001% | very small |
 | `slash_fraction_double_sign` | 5% | plus a permanent tombstone |
 
-About **4 minutes offline is enough to be jailed**: restarts for upgrades must be quick. Live values: `atlasd q slashing params`
+Governance changed these after genesis (the genesis file still shows a 100-block window), so always trust the live values: `atlasd q slashing params`
 
 ## Quick checks
 
@@ -48,4 +48,4 @@ chmod 600 /root/atlas_monitor.env
 
 Change `LOCAL_RPC`, `BIN` and `HOME_DIR` if your node uses other ports or paths. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).
 
-With a 100-block slashing window, also watch the missed-blocks line closely, or run the bot every minute (`* * * * *`).
+Every 5 minutes is enough with a 10,000-block window; the missed-blocks line shows problems long before a jail.

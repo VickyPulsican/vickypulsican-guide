@@ -2,7 +2,7 @@
 # Atlas DePIN validator monitor -> Telegram. The bot Vicky_Pulsican runs on its own node, made public.
 # Guide: https://github.com/VickyPulsican/vickypulsican-guide/tree/main/guides/testnet/atlas-depin/validator
 # All settings live in /root/atlas_monitor.env (no secrets in this script).
-# Cron: * * * * * /root/atlas_monitor.sh >> /var/log/atlas_monitor.log 2>&1   (100-block window: check every minute)
+# Cron: */5 * * * * /root/atlas_monitor.sh >> /var/log/atlas_monitor.log 2>&1   
 
 ENV_FILE="${ENV_FILE:-/root/atlas_monitor.env}"
 [ -f "$ENV_FILE" ] && . "$ENV_FILE"

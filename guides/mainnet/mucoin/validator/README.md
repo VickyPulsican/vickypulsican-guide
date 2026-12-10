@@ -24,7 +24,7 @@ Step-by-step guide to run a **MuCoin mainnet** (`mucoin-1`) validator, based on 
 7. [Updates](07-updates.md)
 8. [Troubleshooting](08-troubleshooting.md)
 
-> **Downtime is expensive on MuCoin.** The genesis slashing window is only **100 blocks** (~17 minutes at 10 s): miss more than half and the validator is jailed and loses **1%** of its stake. Read [step 6](06-monitoring.md) before you go live.
+> **Downtime is expensive on MuCoin.** The validator must sign **95%** of the last **2,000 blocks**: missing just **100 blocks** (~17 minutes at 10 s) jails it and slashes **1%** of its stake. Read [step 6](06-monitoring.md) before you go live.
 
 ---
 

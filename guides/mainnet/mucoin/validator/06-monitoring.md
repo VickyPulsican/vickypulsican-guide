@@ -1,16 +1,16 @@
 # 6. Monitoring
 
-## Slashing (genesis parameters)
+## Slashing (live parameters, checked 2026-12-11)
 
 | Parameter | Value | Meaning |
 |---|---|---|
-| `signed_blocks_window` | 100 blocks | ~17 minutes at 10 s |
-| `min_signed_per_window` | 50% | miss more than 50 → jailed |
-| `downtime_jail_duration` | 600 s | minimum time in jail |
+| `signed_blocks_window` | 2,000 blocks | ~5.5 hours at 10 s |
+| `min_signed_per_window` | **95%** | miss more than **100** of the 2,000 → jailed |
+| `downtime_jail_duration` | 10 minutes | minimum time in jail |
 | `slash_fraction_downtime` | 1% | stake lost for downtime |
 | `slash_fraction_double_sign` | 5% | plus a permanent tombstone |
 
-About **8 minutes offline is enough to be jailed**. Check the live values any time: `mucoind q slashing params`
+About **17 minutes offline is enough to be jailed**, and the 100-block budget is shared across the whole 5.5-hour window: many short outages add up. Governance can change these; check the live values any time: `mucoind q slashing params`
 
 ## Quick checks
 

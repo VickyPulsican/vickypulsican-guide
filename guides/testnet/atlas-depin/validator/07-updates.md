@@ -14,4 +14,4 @@ cp ./build/atlasd $(which atlasd)
 sudo systemctl start atlasd && journalctl -u atlasd -f -o cat
 ```
 
-Do not run a newer `main` commit before the team asks: it can change the state machine and stop your node with an AppHash error. With a 100-block window, keep the stop → start gap under a minute.
+Do not run a newer `main` commit before the team asks: it can change the state machine and stop your node with an AppHash error.
