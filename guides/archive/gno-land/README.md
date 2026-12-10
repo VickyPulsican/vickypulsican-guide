@@ -7,7 +7,8 @@
 
 | | |
 |---|---|
-| Role | Validator |
+| Status | Archived · node stopped Dec 2026 |
+| Role | Testnet validator (Test13 → Onyx) |
 | Links | [Website](https://gno.land) · [X](https://x.com/_gnoland) · [Discord](https://discord.gg/4qw9tWRXNh) |
 
 <!-- auto:end -->

@@ -30,8 +30,11 @@ We are open to long-term cooperation, early testnets, genesis validator programs
 
 * [Atlas DePIN](testnet/atlas-depin/README.md) · Validator
 * [GenLayer](testnet/genlayer/README.md) · Clarke testnet validator
-* [Gno.land](testnet/gno-land/README.md) · Validator
 * [Worrell](testnet/worrell/README.md) · Genesis validator
+
+**Archive** (stopped, kept for reference)
+
+* [Gno.land](archive/gno-land/README.md) · Testnet validator (Test13 → Onyx)
 
 ## Links
 

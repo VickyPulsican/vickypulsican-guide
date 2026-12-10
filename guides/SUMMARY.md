@@ -55,5 +55,8 @@
     * [6. LLM providers](testnet/genlayer/clarke-validator/06-llm.md)
     * [7. Monitoring (Telegram)](testnet/genlayer/clarke-validator/07-monitoring.md)
     * [8. Troubleshooting](testnet/genlayer/clarke-validator/08-troubleshooting.md)
-* [Gno.land](testnet/gno-land/README.md)
 * [Worrell](testnet/worrell/README.md)
+
+## Archive
+
+* [Gno.land](archive/gno-land/README.md)
