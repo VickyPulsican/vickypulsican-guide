@@ -48,4 +48,4 @@ chmod 600 /root/mucoin_monitor.env
 
 Change `LOCAL_RPC`, `BIN` and `HOME_DIR` if your node uses other ports or paths. Bot from [@BotFather](https://t.me/BotFather), chat id from [@userinfobot](https://t.me/userinfobot).
 
-The MuCoin bot reports node health. For validator status use the quick checks above; with a 100-block window, check missed blocks often.
+The MuCoin bot reports node health. For validator status use the quick checks above; you may miss only 100 blocks per 2,000, so check missed blocks often.
