@@ -9,6 +9,7 @@
 |---|---|
 | Role | Validator |
 | Commission | 10% |
+| Stake | [Delegate to Vicky_Pulsican](https://vickypulsican.com/guide.html?g=nexarail-validator&p=09-delegate.md) |
 | Links | [Discord](https://discord.gg/F27gVHqeMH) |
 
 ## Guides

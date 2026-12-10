@@ -49,6 +49,7 @@
     * [6. Monitoring](mainnet/nexarail/validator/06-monitoring.md)
     * [7. Updates](mainnet/nexarail/validator/07-updates.md)
     * [8. Troubleshooting](mainnet/nexarail/validator/08-troubleshooting.md)
+    * [9. Delegate to Vicky_Pulsican](mainnet/nexarail/validator/09-delegate.md)
 * [Redbelly](mainnet/redbelly/README.md)
   * [Redbelly Node](mainnet/redbelly/node/README.md)
     * [1. Requirements](mainnet/redbelly/node/01-requirements.md)
