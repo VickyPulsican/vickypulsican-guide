@@ -32,17 +32,33 @@ curl -s localhost:26657/net_info | jq -r .result.n_peers
 
 ## Telegram alerts
 
-A small cron script that runs every minute and messages you when:
+This is the same bot we run for our LUXA validator, published without our token and addresses. [`scripts/luxa_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/mainnet/luxa/validator/scripts/luxa_monitor.sh) runs every minute and messages you when:
 
-- the node stops producing new blocks (height not moving),
-- `missed_blocks_counter` goes up,
-- the validator is jailed or leaves the active set.
+- the validator's P2P port stops answering (server or `luxad` down),
+- missed blocks go up (warning at 5, critical at 20; jail is at 50),
+- the validator is jailed or not bonded,
+- the public RPC / API all fail,
 
-The [GenesisL1 Validator Monitor Bot](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot) is a full example of this pattern; change the binary, denom and RPC for LUXA. Keep the bot token in a separate `.env` file (`chmod 600`), never inside the script.
+and repeats an open alert every 30 minutes, plus one short daily report.
 
 ```bash
-# crontab -e : every minute
-* * * * * /root/luxa_monitor.sh >/dev/null 2>&1
+sudo apt install -y jq curl
+nano /root/luxa_monitor.sh               # paste scripts/luxa_monitor.sh
+chmod +x /root/luxa_monitor.sh
+
+cat > /root/luxa_monitor.env << 'ENV'
+BOT_TOKEN=123456:your-telegram-bot-token
+CHAT_ID=your-chat-id
+LABEL=YourMoniker
+VALOPER=luxavaloper1...
+VALCONS=luxavalcons1...          # luxad comet show-address
+NODE_HOST=203.0.113.10           # public IP of the validator server
+NODE_P2P=26656
+ENV
+chmod 600 /root/luxa_monitor.env
+
+/root/luxa_monitor.sh                    # test run
+(crontab -l 2>/dev/null; echo '* * * * * /root/luxa_monitor.sh >/dev/null 2>&1') | crontab -
 ```
 
 > **Watch from a different server.** A monitor on the validator's own server goes silent exactly when that server dies. Run it on another machine, and point it at your node's RPC with a public RPC as fallback.
