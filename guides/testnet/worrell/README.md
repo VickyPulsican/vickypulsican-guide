@@ -11,4 +11,8 @@
 | Commission | 10% |
 | Links | [Website](https://worrellchain.com) · [Telegram](https://t.me/worrellvalidators) |
 
+## Guides
+
+* [Worrell Testnet-2 Validator](testnet-2-validator/README.md)
+
 <!-- auto:end -->

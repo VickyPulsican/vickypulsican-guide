@@ -11,4 +11,8 @@
 | Commission | 5% |
 | Links | [Discord](https://discord.gg/r3KPXrqK9D) |
 
+## Guides
+
+* [Atlas DePIN Validator](validator/README.md)
+
 <!-- auto:end -->
