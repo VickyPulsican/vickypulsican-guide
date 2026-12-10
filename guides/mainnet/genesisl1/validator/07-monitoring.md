@@ -14,11 +14,16 @@ A validator is only as good as how fast you notice a problem. GenesisL1 jails a 
 
 Check the live values any time: `genesisd q slashing params`. Never run the same `priv_validator_key.json` on two servers.
 
-## Telegram alerts
+## Telegram monitor
 
-Our open-source bot checks the node, the validator status and missed blocks, and messages you on Telegram:
+This is the same bot we run on our own GenesisL1 validator: the **[GenesisL1 Validator Monitor Bot](../monitor-bot/README.md)** (code: [GenesisL1-validator-monitor-bot](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot)). Every 5 minutes it sends to Telegram:
 
-**[GenesisL1 Validator Monitor Bot](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot)**: full setup guide in its README.
+- node process and sync status, chain vs node height, blocks behind
+- validator in the active set or not, voting power, self delegation and its USD value
+- live L1 price, 24h change, volume and market cap
+- RAM, CPU, root and data disk, VPS and `genesisd` uptime
+
+Full setup (BotFather token, chat id, wallet and `genesisvaloper` address, cron) is on its page: **[GenesisL1 Validator Monitor Bot](../monitor-bot/README.md)**. Keep the bot token out of public places and the script readable only by root (`chmod 700`).
 
 ## TenderDuty (optional)
 
