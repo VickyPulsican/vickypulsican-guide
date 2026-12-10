@@ -32,6 +32,15 @@
 * [MuCoin](mainnet/mucoin/README.md)
 * [NexaRail](mainnet/nexarail/README.md)
 * [Redbelly](mainnet/redbelly/README.md)
+  * [Redbelly Node](mainnet/redbelly/node/README.md)
+    * [1. Requirements](mainnet/redbelly/node/01-requirements.md)
+    * [2. Server, domain and firewall](mainnet/redbelly/node/02-server.md)
+    * [3. Stake and register](mainnet/redbelly/node/03-register.md)
+    * [4. Install and start](mainnet/redbelly/node/04-install.md)
+    * [5. Verify](mainnet/redbelly/node/05-verify.md)
+    * [6. Monitoring](mainnet/redbelly/node/06-monitoring.md)
+    * [7. Maintenance](mainnet/redbelly/node/07-maintenance.md)
+    * [8. Troubleshooting](mainnet/redbelly/node/08-troubleshooting.md)
 
 ## Testnet
 

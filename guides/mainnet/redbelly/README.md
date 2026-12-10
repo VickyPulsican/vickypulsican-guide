@@ -10,4 +10,8 @@
 | Role | Node operator |
 | Links | [Website](https://redbelly.network) · [X](https://x.com/RedbellyNetwork) · [Telegram](https://t.me/redbellychat) · [Discord](https://discord.gg/b3hxTjQuWP) |
 
+## Guides
+
+* [Redbelly Node](node/README.md)
+
 <!-- auto:end -->
