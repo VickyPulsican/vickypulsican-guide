@@ -60,6 +60,16 @@
     * [6. Monitoring](mainnet/redbelly/node/06-monitoring.md)
     * [7. Maintenance](mainnet/redbelly/node/07-maintenance.md)
     * [8. Troubleshooting](mainnet/redbelly/node/08-troubleshooting.md)
+* [Humanode](mainnet/humanode/README.md)
+  * [Humanode Validator](mainnet/humanode/validator/README.md)
+    * [1. Requirements](mainnet/humanode/validator/01-requirements.md)
+    * [2. Prepare the server](mainnet/humanode/validator/02-server.md)
+    * [3. Install with the Launcher](mainnet/humanode/validator/03-launcher.md)
+    * [4. Bioauth and session keys](mainnet/humanode/validator/04-bioauth.md)
+    * [5. Keep it running (auto-restart)](mainnet/humanode/validator/05-keep-running.md)
+    * [6. Monitoring (Telegram bot)](mainnet/humanode/validator/06-monitoring.md)
+    * [7. Maintenance](mainnet/humanode/validator/07-maintenance.md)
+    * [8. Troubleshooting](mainnet/humanode/validator/08-troubleshooting.md)
 
 ## Testnet
 
