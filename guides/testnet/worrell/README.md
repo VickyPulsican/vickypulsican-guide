@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | Role | Genesis validator |
-| Commission | 10% |
+| Commission | 5% |
 | Links | [Website](https://worrellchain.com) · [Telegram](https://t.me/worrellvalidators) |
 
 ## Guides
