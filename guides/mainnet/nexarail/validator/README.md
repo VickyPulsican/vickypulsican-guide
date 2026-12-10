@@ -21,6 +21,7 @@ Step-by-step guide to run a **NexaRail mainnet** (`nexarail-mainnet-2`) validato
 6. [Monitoring](06-monitoring.md)
 7. [Updates](07-updates.md)
 8. [Troubleshooting](08-troubleshooting.md)
+9. [Delegate to Vicky_Pulsican](09-delegate.md)
 
 > **The one trap on NexaRail:** a new node syncs from block 1 with the **genesis binary**, and must switch to `v0.1.1` **exactly at height 990000**, not before. Swapping early panics on every block and has jailed validators. [Step 4](04-sync.md) handles it automatically.
 
