@@ -9,6 +9,7 @@ Layout (you write here, on GitHub or in the GitBook editor):
                                            <!-- auto:start --> and <!-- auto:end --> comes from data.json
   guides/mainnet/<network>/<guide>/        a guide: README.md + 01-....md pages + images
   guides/testnet/...                       same for testnets
+  guides/archive/<network>/...             networks with "status": "archived" in data.json (moved here automatically)
   guides/<anything-else>/                  extra sections (e.g. wiki/) shown as their own sidebar group
 
 Code repos listed in sources.json (monitor bot, watchtower, ...) are copied into their network folder
@@ -27,6 +28,11 @@ IMG = re.compile(r"\.(png|jpe?g|gif|svg|webp)$", re.I)
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
 AUTO = re.compile(r"<!-- auto:start -->.*?<!-- auto:end -->", re.S)
 TYPES = ("mainnet", "testnet")
+ARCHIVE = "archive"           # networks with "status": "archived" in data.json live in guides/archive/<network>/
+
+
+def place(n):
+    return ARCHIVE if n.get("status") == "archived" else n.get("type", "mainnet")
 SOCIAL = [("web", "Website"), ("x", "X"), ("telegram", "Telegram"), ("discord", "Discord")]
 
 
@@ -76,11 +82,13 @@ def auto_block(n, chain, guides):
     rows = []
     if chain and chain.get("id"):
         rows.append(("Chain", f"`{chain['id']}`"))
+    if n.get("status") == "archived":
+        rows.append(("Status", f"Archived · node stopped{' ' + n['ended'] if n.get('ended') else ''}"))
     if n.get("role"):
         rows.append(("Role", n["role"]))
     if n.get("commission") and n["commission"] not in ("-", "—"):
         rows.append(("Commission", n["commission"]))
-    if n.get("stake") and n["stake"] != "none":
+    if n.get("stake") and n["stake"] != "none" and n.get("status") != "archived":
         rows.append(("Stake", f"[Delegate to Vicky_Pulsican]({n['stake']})"))
     links = " · ".join(f"[{label}]({n['links'][k]})" for k, label in SOCIAL if (n.get("links") or {}).get(k))
     if links:
@@ -99,6 +107,12 @@ def auto_block(n, chain, guides):
 
 def update_network(n, chain, typ, order):
     d = os.path.join(OUT, typ, slug(n["name"]))
+    # a network that moved (testnet -> mainnet, or into the archive) takes its folder with it
+    for other in TYPES + (ARCHIVE,):
+        old = os.path.join(OUT, other, slug(n["name"]))
+        if other != typ and os.path.isdir(old) and not os.path.isdir(d):
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            shutil.move(old, d)
     os.makedirs(d, exist_ok=True)
     if n.get("logo"):
         try:
@@ -204,8 +218,8 @@ def main():
             continue
         for folder, repo in repos.items():
             try:
-                sync_source(repo, os.path.join(OUT, n.get("type", "mainnet"), slug(n["name"]), folder), tmp)
-                print(f"ok   {repo} -> {n.get('type')}/{slug(n['name'])}/{folder}")
+                sync_source(repo, os.path.join(OUT, place(n), slug(n["name"]), folder), tmp)
+                print(f"ok   {repo} -> {place(n)}/{slug(n['name'])}/{folder}")
             except Exception as e:                    # keep the last good copy
                 print(f"FAIL {repo}: {e}", file=sys.stderr)
     shutil.rmtree(tmp, ignore_errors=True)
@@ -213,16 +227,16 @@ def main():
     # 2. network pages
     order = old_order()
     for n in nets:
-        update_network(n, chains.get(n["name"]), n.get("type", "mainnet"), order)
+        update_network(n, chains.get(n["name"]), place(n), order)
 
     # 3. home page
     lines = []
-    for typ in TYPES:
-        group = sorted((n for n in nets if n.get("type") == typ), key=lambda n: n["name"].lower())
+    for typ in TYPES + (ARCHIVE,):
+        group = sorted((n for n in nets if place(n) == typ), key=lambda n: n["name"].lower())
         if group:
-            lines += [f"**{typ.capitalize()}**", ""]
+            lines += [f"**{typ.capitalize()}**" + (" (stopped, kept for reference)" if typ == ARCHIVE else ""), ""]
             for n in group:
-                stake = f" · [Stake]({n['stake']})" if n.get("stake") and n["stake"] != "none" else ""
+                stake = f" · [Stake]({n['stake']})" if n.get("stake") and n["stake"] != "none" and typ != ARCHIVE else ""
                 lines.append(f"* [{short_name(n['name'])}]({typ}/{slug(n['name'])}/README.md) · {n.get('role', '')}{stake}")
             lines.append("")
     tpl = open(os.path.join(ROOT, "templates", "home.md"), encoding="utf-8").read()
@@ -235,7 +249,9 @@ def main():
     # 4. sidebar: Mainnet / Testnet / other top-level folders
     summary = ["# Table of contents", "", "* [Vicky_Pulsican](README.md)", ""]
     tops = [t for t in TYPES if os.path.isdir(os.path.join(OUT, t))]
-    tops += sorted(x for x in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, x)) and x not in TYPES + ("images",) and not x.startswith("."))
+    tops += sorted(x for x in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, x)) and x not in TYPES + (ARCHIVE, "images") and not x.startswith("."))
+    if os.path.isdir(os.path.join(OUT, ARCHIVE)):
+        tops.append(ARCHIVE)                     # archive always last
     for top in tops:
         body = tree(os.path.join(OUT, top), order, "")
         if body:
