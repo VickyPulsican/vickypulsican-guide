@@ -41,9 +41,9 @@ Free to use, HTTPS, CORS enabled. Listed in the Cosmos chain-registry and on Cha
 
 ## Related
 
-- [GenesisL1 Validator Monitor Bot](https://github.com/VickyPulsican/GenesisL1-validator-monitor-bot): Telegram alerts for your validator
-- [API Watchtower](https://github.com/VickyPulsican/api-watchtower): uptime checks for GenesisL1 APIs
-- [GenesisL1 Infrastructure](https://github.com/VickyPulsican/GenesisL1-Infrastructure): the GL1Infra public endpoints in detail
+- [GenesisL1 Validator Monitor Bot](../monitor-bot/README.md): Telegram alerts for your validator
+- [API Watchtower](../api-watchtower/README.md): uptime checks for GenesisL1 APIs
+- [GenesisL1 Infrastructure](../infrastructure/README.md): the GL1Infra public endpoints in detail
 
 ---
 

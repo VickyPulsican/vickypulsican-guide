@@ -40,7 +40,7 @@ Bind the dashboard to `127.0.0.1` (as above) and open it through an SSH tunnel: 
 
 ## Public endpoint checks
 
-For RPC nodes, check the HTTPS endpoints from outside, not just the local port: [API Watchtower](https://github.com/VickyPulsican/api-watchtower).
+For RPC nodes, check the HTTPS endpoints from outside, not just the local port: [API Watchtower](../api-watchtower/README.md).
 
 ## Quick health commands
 
