@@ -11,4 +11,8 @@
 | Commission | 10% |
 | Links | [Discord](https://discord.gg/F27gVHqeMH) |
 
+## Guides
+
+* [NexaRail Validator](validator/README.md)
+
 <!-- auto:end -->
