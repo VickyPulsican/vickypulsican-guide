@@ -8,7 +8,7 @@
 | State sync: no snapshots found | The RPC has state-sync snapshots off | Use another RPC, or a snapshot from the community |
 | Few or no peers | Old peer list | Refresh `persistent_peers` from the chain-registry ([step 3](03-configure.md)) |
 | `catching_up` stays `true` | Slow disk or few peers | NVMe, more peers |
-| Validator **jailed** | More than 50 of the last 100 blocks missed | Fix the cause, wait 10 minutes and for sync, then `unjail` ([step 5](05-validator.md)) |
+| Validator **jailed** | More than 4750 of the last 5000 blocks missed (~8–9 h down) | Fix the cause, wait 10 minutes and for sync, then `unjail` ([step 5](05-validator.md)) |
 | `insufficient fees` | Gas price too low | `--gas-prices 0.025uluxa` |
 | `address already in use` | Another node on the same port | Shift ports ([step 3](03-configure.md)) |
 | `unjail` fails with "validator still jailed" | 10-minute jail not over | Wait and retry |

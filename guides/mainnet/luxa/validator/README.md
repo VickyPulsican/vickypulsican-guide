@@ -33,7 +33,7 @@ Free to use, HTTPS, CORS enabled. Listed in the Cosmos chain-registry.
 8. [Updates](08-updates.md)
 9. [Troubleshooting](09-troubleshooting.md)
 
-> **Downtime is expensive on LUXA.** The chain jails a validator that misses more than half of the last **100 blocks** (about 5 to 6 minutes). Read [step 7](07-monitoring.md) before you go live.
+> **Downtime rules on LUXA:** the chain jails a validator that misses more than 95% of the last **5000 blocks** (about 8 to 9 hours down), with a 0.01% slash. Set by governance proposal #1 (Dec 2026). Read [step 7](07-monitoring.md) before you go live.
 
 ---
 

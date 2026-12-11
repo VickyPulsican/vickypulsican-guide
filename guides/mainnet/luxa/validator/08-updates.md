@@ -28,7 +28,7 @@ sudo systemctl start luxad
 journalctl -fu luxad -o cat
 ```
 
-> Be online at the upgrade time. LUXA jails after about 5 to 6 minutes of missed blocks, so the swap must be quick.
+> Be online at the upgrade time. LUXA jails after about 8 to 9 hours of missed blocks (window 5000), but every missed block still counts, so keep the swap quick.
 
 > Do not start the new binary before the upgrade height, and always build the exact tag announced by the team.
 

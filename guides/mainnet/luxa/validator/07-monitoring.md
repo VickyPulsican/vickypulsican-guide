@@ -4,13 +4,15 @@
 
 | Slashing parameter | Value | Meaning |
 |---|---|---|
-| `signed_blocks_window` | 100 blocks | Downtime is measured over the last 100 blocks |
-| `min_signed_per_window` | 50% | Miss **more than 50** of them and you are jailed |
+| `signed_blocks_window` | 5000 blocks | Downtime is measured over the last 5000 blocks |
+| `min_signed_per_window` | 5% | Sign at least 250 of them. Miss **more than 4750** and you are jailed |
 | `downtime_jail_duration` | 10 minutes | Minimum time in jail |
-| `slash_fraction_downtime` | 1% | Stake lost for downtime |
+| `slash_fraction_downtime` | 0.01% | Stake lost for downtime |
 | `slash_fraction_double_sign` | 5% | Stake lost for double signing, plus a permanent ban |
 
-With blocks every ~6–7 seconds, **about 5 to 6 minutes of downtime is enough to get jailed.** A check every 5 minutes is too slow: check every minute.
+These values come from governance [proposal #1](https://luxa-api.vickypulsican.com/cosmos/gov/v1/proposals/1), passed on 11 Dec 2026. Before it the window was only 100 blocks (jail after ~5 minutes down, 1% slash).
+
+With blocks every ~6–7 seconds, a validator can now be down **about 8 to 9 hours** before it is jailed. That is room for a restart or an upgrade, not a reason to watch less: a node that stops signing should still be noticed within minutes.
 
 Check the live values any time: `luxad q slashing params`
 
@@ -35,7 +37,7 @@ curl -s localhost:26657/net_info | jq -r .result.n_peers
 This is the same bot we run for our LUXA validator, published without our token and addresses. [`scripts/luxa_monitor.sh`](https://github.com/VickyPulsican/vickypulsican-guide/blob/main/guides/mainnet/luxa/validator/scripts/luxa_monitor.sh) runs every minute and messages you when:
 
 - the validator's P2P port stops answering (server or `luxad` down),
-- missed blocks go up (warning at 5, critical at 20; jail is at 50),
+- missed blocks go up (warning at 10, critical at 1000; jail is at 4750),
 - the validator is jailed or not bonded,
 - the public RPC / API all fail,
 

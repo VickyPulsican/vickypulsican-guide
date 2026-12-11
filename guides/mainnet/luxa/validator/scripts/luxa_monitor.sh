@@ -19,8 +19,8 @@ API_LIST="${API_LIST:-https://luxa-api.vickypulsican.com https://api.luxaecosyst
 RPC_LIST="${RPC_LIST:-https://luxa-rpc.vickypulsican.com https://rpc.luxaecosystem.xyz}"
 NODE_HOST="${NODE_HOST:?set NODE_HOST (public IP of the validator) in $ENV_FILE}"
 NODE_P2P="${NODE_P2P:-29656}"
-MISS_WARN="${MISS_WARN:-5}"                  # missed blocks in window -> warning
-MISS_CRIT="${MISS_CRIT:-20}"                 # -> critical (jail at 50)
+MISS_WARN="${MISS_WARN:-10}"                 # missed blocks in window -> warning
+MISS_CRIT="${MISS_CRIT:-1000}"               # -> critical (jail at 4750 of 5000)
 REMIND_MIN="${REMIND_MIN:-30}"               # repeat an open alert every N minutes
 HB_TIME="${HB_TIME:-0400}"                   # daily heartbeat, UTC HHMM (0400 = 9 AM PKT)
 STATE_DIR=/root/.luxa_monitor
@@ -130,13 +130,13 @@ if [ -n "$VALCONS" ]; then
   if [ -n "$missed" ]; then
     if [ "$missed" -ge "$MISS_CRIT" ]; then
       rm -f "$STATE_DIR/miss_warn"
-      alert miss_crit "🚨 Missed $missed/100 blocks (jail at 50, ~6 min budget). Check luxad NOW"
+      alert miss_crit "🚨 Missed $missed/5000 blocks (jail at 4750). Check luxad NOW"
     elif [ "$missed" -ge "$MISS_WARN" ]; then
-      resolve miss_crit "Missed blocks dropped to $missed/100"
-      alert miss_warn "⚠️ Missed $missed/100 blocks in the signing window"
+      resolve miss_crit "Missed blocks dropped to $missed/5000"
+      alert miss_warn "⚠️ Missed $missed/5000 blocks in the signing window"
     else
-      resolve miss_crit "Signing normal again (missed $missed/100)"
-      resolve miss_warn "Signing normal again (missed $missed/100)"
+      resolve miss_crit "Signing normal again (missed $missed/5000)"
+      resolve miss_warn "Signing normal again (missed $missed/5000)"
     fi
   fi
   [ "$tomb" = "true" ] && alert tomb "💀 Validator TOMBSTONED (double sign)"
@@ -146,6 +146,6 @@ fi
 if [ "$(date -u +%H%M)" = "$HB_TIME" ]; then
   send "📊 <b>LUXA daily</b> $LABEL
 Status: $status | Jailed: $jailed
-Missed: $missed/100 | Stake: $(( ${tokens:-0} / 1000000 )) LUXA
+Missed: $missed/5000 | Stake: $(( ${tokens:-0} / 1000000 )) LUXA
 Chain height: ${height:-?}"
 fi
