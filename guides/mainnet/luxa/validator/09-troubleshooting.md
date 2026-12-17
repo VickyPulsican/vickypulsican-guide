@@ -4,7 +4,9 @@
 |---|---|---|
 | Other nodes slow down during `make install` | The build uses every core | Build with `CPUQuota=200%` and `GOMAXPROCS=2` ([step 2](02-installation.md)) |
 | `jq` prints `null` | SDK 0.50 wraps query results (`.validator`, `.val_signing_info`) | Use `.validator.jailed`, or `.validator // .` as in the examples |
-| `wrong Block.Header.AppHash` | Wrong binary or a corrupted state | Check `luxad version --long` (v1.0.0, `ee7cb27`), then state sync again ([step 4](04-state-sync.md)) |
+| `wrong Block.Header.AppHash` | Wrong binary or a corrupted state | Check `luxad version --long` (v2.0.0, `be7020e`) and `ldd $(which luxad) | grep wasmvm` (v2 library in `/lib`), then state sync again ([step 4](04-state-sync.md)) |
+| `error loading shared library libwasmvm` or crash right after start on v2.0.0 | v2 binary with the old v1 library, or no library | Install `libwasmvm.x86_64.so` v2.2.9 from the release into `/lib`, `sudo ldconfig` ([step 2](02-installation.md)) |
+| Node stuck at one height, log shows `iavl set error ... Value missing for key` | The node's database is missing data (seen on a node started from an old state sync) | Rollback does not fix it. Reset the data and state sync again ([step 4](04-state-sync.md)); the validator key and `priv_validator_state.json` stay |
 | State sync: no snapshots found | The RPC has state-sync snapshots off | Use another RPC, or a snapshot from the community |
 | Few or no peers | Old peer list | Refresh `persistent_peers` from the chain-registry ([step 3](03-configure.md)) |
 | `catching_up` stays `true` | Slow disk or few peers | NVMe, more peers |

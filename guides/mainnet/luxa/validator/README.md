@@ -5,9 +5,9 @@ Step-by-step guide to run a **LUXA mainnet** (`luxa-1`) validator and a public R
 | | |
 |---|---|
 | Network | LUXA mainnet · chain-id `luxa-1` |
-| Binary | `luxad` **v1.0.0** (commit `ee7cb27`), from [luxaecosystem/luxa-chain](https://github.com/luxaecosystem/luxa-chain) |
+| Binary | `luxad` **v2.0.0** (commit `be7020e`) + `libwasmvm` v2.2.9, from [luxaecosystem/luxa-chain](https://github.com/luxaecosystem/luxa-chain/releases/tag/v2.0.0). Live since block 720000 (16 Dec 2026) |
 | Go | 1.25.0 |
-| Stack | Cosmos SDK 0.50.10 · CometBFT 0.38.12 · CosmWasm |
+| Stack | Cosmos SDK 0.50.15 · CometBFT 0.38.27 · wasmd 0.54.10 (CosmWasm v2) · IBC-Go 8.8.0 |
 | Token | `LUXA` · base denom `uluxa` · 6 decimals (1 LUXA = 1,000,000 uluxa) |
 | Validator | **Vicky_Pulsican** · `luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77` · 10% · [Stake](https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77) |
 | Official | [luxaecosystem.xyz](https://luxaecosystem.xyz) · [X](https://x.com/luxaecosystem) · [Telegram](https://t.me/LuxaCommunity) · [Discord](https://discord.gg/uTFweju28M) · [Explorer](https://explorer.luxaecosystem.xyz/luxa) |
