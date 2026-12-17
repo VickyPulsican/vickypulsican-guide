@@ -1,5 +1,7 @@
 # NexaRail Validator
 
+> **Archived (Dec 2026):** the NexaRail network was closed and Vicky_Pulsican no longer runs a NexaRail node. This guide is kept for reference only; its endpoints, peers and stake links may no longer work.
+
 Step-by-step guide to run a **NexaRail mainnet** (`nexarail-mainnet-2`) validator, based on the official onboarding runbook and tested on mainnet by **Vicky_Pulsican**.
 
 | | |
