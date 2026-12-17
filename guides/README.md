@@ -24,7 +24,6 @@ We are open to long-term cooperation, early testnets, genesis validator programs
 * [Humanode](mainnet/humanode/README.md) · Human node validator
 * [LUXA](mainnet/luxa/README.md) · Validator + public RPC · [Stake](https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77)
 * [MuCoin](mainnet/mucoin/README.md) · Validator · [Stake](https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm)
-* [NexaRail](mainnet/nexarail/README.md) · Validator · [Stake](https://vickypulsican.com/guide.html?g=nexarail-validator&p=09-delegate.md)
 * [Redbelly](mainnet/redbelly/README.md) · Node operator
 
 **Testnet**
@@ -36,6 +35,7 @@ We are open to long-term cooperation, early testnets, genesis validator programs
 **Archive** (stopped, kept for reference)
 
 * [Gno.land](archive/gno-land/README.md) · Testnet validator (Test13 → Onyx)
+* [NexaRail](archive/nexarail/README.md) · Validator (network closed)
 
 ## Links
 
