@@ -8,7 +8,9 @@
 
 Public infrastructure services operated by GenesisL1 Validator – **Vicky_Pulsican**
 
-RPC • REST API • EVM JSON-RPC • WSS • Future Snapshot Service
+RPC • REST API • gRPC • EVM JSON-RPC • WSS • Future Snapshot Service
+
+🌐 Website: [vickypulsican.com](https://vickypulsican.com)
 
 </div>
 
@@ -26,6 +28,7 @@ Two independent, redundant RPC nodes (RPC Node #1 and RPC Node #2) are maintaine
 |---|---|
 | RPC | https://rpc.gl1infra.online |
 | REST API | https://api.gl1infra.online |
+| gRPC | grpc.gl1infra.online:443 |
 | EVM JSON-RPC | https://evm.gl1infra.online |
 | WebSocket (WSS) | wss://wss.gl1infra.online |
 
@@ -34,6 +37,8 @@ Two independent, redundant RPC nodes (RPC Node #1 and RPC Node #2) are maintaine
 curl https://rpc.gl1infra.online/status
 
 curl https://api.gl1infra.online/cosmos/base/tendermint/v1beta1/node_info
+
+grpcurl grpc.gl1infra.online:443 list
 
 curl -X POST https://evm.gl1infra.online \
   -H "Content-Type: application/json" \
@@ -49,6 +54,7 @@ wscat -c wss://wss.gl1infra.online \
 |---|---|
 | RPC | https://rpc.vicky.gl1infra.online |
 | REST API | https://api.vicky.gl1infra.online |
+| gRPC | grpc.vicky.gl1infra.online:443 |
 | EVM JSON-RPC | https://evm.vicky.gl1infra.online |
 | WebSocket (WSS) | wss://wss.vicky.gl1infra.online |
 
@@ -57,6 +63,8 @@ wscat -c wss://wss.gl1infra.online \
 curl https://rpc.vicky.gl1infra.online/status
 
 curl https://api.vicky.gl1infra.online/cosmos/base/tendermint/v1beta1/node_info
+
+grpcurl grpc.vicky.gl1infra.online:443 list
 
 curl -X POST https://evm.vicky.gl1infra.online \
   -H "Content-Type: application/json" \
@@ -83,6 +91,7 @@ A public GenesisL1 snapshot service will be added once it has been fully tested 
 |---|---|---|
 | RPC | https://rpc.gl1infra.online | ✅ Online |
 | REST API | https://api.gl1infra.online | ✅ Online |
+| gRPC | grpc.gl1infra.online:443 | ✅ Online |
 | EVM JSON-RPC | https://evm.gl1infra.online | ✅ Online |
 | WebSocket (WSS) | wss://wss.gl1infra.online | ✅ Online |
 
@@ -91,6 +100,7 @@ A public GenesisL1 snapshot service will be added once it has been fully tested 
 |---|---|---|
 | RPC | https://rpc.vicky.gl1infra.online | ✅ Online |
 | REST API | https://api.vicky.gl1infra.online | ✅ Online |
+| gRPC | grpc.vicky.gl1infra.online:443 | ✅ Online |
 | EVM JSON-RPC | https://evm.vicky.gl1infra.online | ✅ Online |
 | WebSocket (WSS) | wss://wss.vicky.gl1infra.online | ✅ Online |
 
@@ -110,6 +120,12 @@ curl -s https://rpc.vicky.gl1infra.online/status | jq '.result.sync_info'
 ```bash
 curl -s https://api.gl1infra.online/cosmos/base/tendermint/v1beta1/node_info | jq
 curl -s https://api.vicky.gl1infra.online/cosmos/base/tendermint/v1beta1/node_info | jq
+```
+
+**gRPC**
+```bash
+grpcurl grpc.gl1infra.online:443 list
+grpcurl grpc.vicky.gl1infra.online:443 list
 ```
 
 **EVM**
@@ -141,6 +157,7 @@ wscat -c wss://wss.vicky.gl1infra.online \
 | Validator Name | Vicky_Pulsican |
 | Identity | DB008A038B4F1018 |
 | Validator Address | genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2 |
+| Website | https://vickypulsican.com |
 
 ---
 
@@ -159,7 +176,7 @@ wscat -c wss://wss.vicky.gl1infra.online \
 If these public endpoints are useful for your project or development, please consider:
 
 - Using them in your applications
-- Reporting any issues
+- Reporting any issues (open a GitHub issue)
 - Sharing feedback or suggestions
 
 Together we can help strengthen the GenesisL1 ecosystem.
