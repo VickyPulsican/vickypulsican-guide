@@ -26,6 +26,7 @@ We are open to long-term cooperation, early testnets, genesis validator programs
 ## Links
 
 * Website: [vickypulsican.com](https://vickypulsican.com)
+* Explorer: [explorer.vickypulsican.com](https://explorer.vickypulsican.com)
 * X / Twitter: [@Vicky_Pulsican](https://x.com/Vicky_Pulsican)
 * Telegram: [@waqas_akram34](https://t.me/waqas_akram34)
 * Discord: `vicky_pulsican`
