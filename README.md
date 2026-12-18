@@ -1,6 +1,6 @@
 # Vicky_Pulsican Docs
 
-All node and validator guides by **Vicky_Pulsican**, published on [GitBook](https://vicky-pulsican.gitbook.io/vicky_pulsican-docs/) and on [vickypulsican.com/guide.html](https://vickypulsican.com/guide.html).
+All node and validator guides by **Vicky_Pulsican**, published on [GitBook](https://vicky-pulsican.gitbook.io/vicky_pulsican-docs/) and on [vickypulsican.com/guide.html](https://vickypulsican.com/guide.html). Block explorer: [explorer.vickypulsican.com](https://explorer.vickypulsican.com).
 
 ## Where things live
 

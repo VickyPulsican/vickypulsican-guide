@@ -8,9 +8,12 @@ We run validators on mainnets and testnets, operate public RPC / API / EVM endpo
 
 We are open to long-term cooperation, early testnets, genesis validator programs and infrastructure partnerships.
 
+**Explorer:** [explorer.vickypulsican.com](https://explorer.vickypulsican.com) · **Website:** [vickypulsican.com](https://vickypulsican.com)
+
 ## What we provide
 
 * Validator operations
+* [Block explorer](https://explorer.vickypulsican.com) for LUXA, GenesisL1, MuCoin, Atlas DePIN and Worrell
 * Public RPC / API / EVM endpoints
 * Monitoring and alerting tools
 * Technical guides and documentation
