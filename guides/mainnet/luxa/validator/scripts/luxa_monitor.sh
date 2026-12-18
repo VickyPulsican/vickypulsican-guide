@@ -144,7 +144,7 @@ fi
 
 # ---------- 5. Daily heartbeat ----------
 if [ "$(date -u +%H%M)" = "$HB_TIME" ]; then
-  send "📊 <b>LUXA daily</b> $LABEL
+  send "📊 <b>LUXA $LABEL</b> · daily
 Status: $status | Jailed: $jailed
 Missed: $missed/5000 | Stake: $(( ${tokens:-0} / 1000000 )) LUXA
 Chain height: ${height:-?}"
