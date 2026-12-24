@@ -62,6 +62,7 @@ Keep offline (never on GitHub or in a chat):
 |---|---|
 | `/etc/redbelly/.privatekey` | signing key of the vote address |
 | `/etc/redbelly/.identitykey` | node identity used for TLS / peers |
+| `/etc/redbelly/.blsprivkey` | BLS key a governor signs superblocks with (since Coogee) |
 | reward + vote address seed phrases | funds and stake |
 
 ## Moving to a new server
@@ -69,7 +70,7 @@ Keep offline (never on GitHub or in a chat):
 1. Tell Redbelly at least 3 days before (planned downtime).
 2. Set up the new server (steps 2 and 4) with the same domain; point DNS to the new IP.
 3. Stop the old node **before** the new one starts with the same keys: `sudo systemctl stop redbelly && sudo systemctl disable redbelly`.
-4. Restore `.privatekey` / `.identitykey` and start. Confirm with [step 5](05-verify.md).
+4. Restore `.privatekey` / `.identitykey` / `.blsprivkey`, check the service has `--bls.privKeyFile` ([step 4](04-install.md#since-coogee-the-bls-key-flag-important)), and start. Confirm with [step 5](05-verify.md).
 5. If the hostname or ports change, update the registration with support.
 
 ## Stop hosting

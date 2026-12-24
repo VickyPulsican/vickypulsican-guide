@@ -8,6 +8,7 @@
 | No peers / stuck at start | firewall, DNS | `ufw status`, `nslookup <domain>` must give this server; Cloudflare must be grey cloud |
 | `is_governor` missing in metrics | `curl -s localhost:8080/metrics \| head` | Node still starting, or metrics flags removed: reinstall with the official installer |
 | Vote balance alert | monitor message | Send a little RBNT to the vote / signing address for gas |
+| Governor but no superblock signatures, faulty downgrades | `grep -o -- '--bls.privKeyFile=[^ ]*' /etc/systemd/system/redbelly.service` | Add the BLS key flag and check the key matches the dApp ([step 4](04-install.md#since-coogee-the-bls-key-flag-important)) |
 | Jailed | Redbelly notice / Discord | Fix the cause first, then contact support within 21 days to prove it was unintentional |
 | Disk full | `du -sh /opt/redbelly/rbn /var/log/redbelly` | Rotate logs ([step 7](07-maintenance.md)), move other data off the disk |
 

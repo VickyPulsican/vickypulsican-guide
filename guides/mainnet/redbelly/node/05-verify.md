@@ -23,6 +23,17 @@ echo "node:    $(rpc https://localhost:8545)"
 curl -s -k https://localhost:8545 -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":1}' | jq .result
 ```
 
+## Ready to sign as a governor?
+
+Since Coogee a governor needs its BLS key. Both lines must print something, and the key must match the BLS Public Key in the Node Operator dApp:
+
+```bash
+grep -o -- '--bls.privKeyFile=[^ ]*' /etc/systemd/system/redbelly.service
+/opt/redbelly/rbbc deriveBlsPubKey /etc/redbelly/.blsprivkey
+```
+
+If the first line prints nothing, follow [step 4](04-install.md#since-coogee-the-bls-key-flag-important). You can also check your node in the [explorer](https://explorer.vickypulsican.com/#/redbelly/nodes): its card shows whether the identity key and BLS key are registered and whether the node is put forward for the governor draw.
+
 ## Candidate or governor?
 
 ```bash
