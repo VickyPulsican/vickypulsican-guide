@@ -33,6 +33,7 @@ We are open to long-term cooperation, early testnets, genesis validator programs
 
 * [Atlas DePIN](testnet/atlas-depin/README.md) · Validator
 * [GenLayer](testnet/genlayer/README.md) · Clarke testnet validator
+* [Qubit](testnet/qubit/README.md) · Validator
 * [Worrell](testnet/worrell/README.md) · Genesis validator
 
 **Archive** (stopped, kept for reference)

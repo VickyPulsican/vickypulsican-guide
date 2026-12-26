@@ -92,6 +92,15 @@
     * [6. Monitoring](testnet/worrell/testnet-2-validator/06-monitoring.md)
     * [7. Updates](testnet/worrell/testnet-2-validator/07-updates.md)
     * [8. Troubleshooting](testnet/worrell/testnet-2-validator/08-troubleshooting.md)
+* [Qubit](testnet/qubit/README.md)
+  * [Qubit Validator](testnet/qubit/validator/README.md)
+    * [1. Requirements](testnet/qubit/validator/01-requirements.md)
+    * [2. Build and install](testnet/qubit/validator/02-install.md)
+    * [3. Key and genesis](testnet/qubit/validator/03-key-genesis.md)
+    * [4. Run the node](testnet/qubit/validator/04-run.md)
+    * [5. Become a validator](testnet/qubit/validator/05-validator.md)
+    * [6. Monitoring](testnet/qubit/validator/06-monitoring.md)
+    * [7. Troubleshooting](testnet/qubit/validator/07-troubleshooting.md)
 
 ## Archive
 
