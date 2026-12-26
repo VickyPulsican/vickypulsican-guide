@@ -127,6 +127,8 @@ def update_network(n, chain, typ, order):
     if os.path.exists(readme):
         s = open(readme, encoding="utf-8").read()
         s = AUTO.sub(lambda m: block, s) if AUTO.search(s) else s.rstrip() + "\n\n" + block + "\n"
+        if 'src="logo.png"' not in s and os.path.exists(os.path.join(d, "logo.png")):  # logo added after the page was made
+            s = '<p align="center"><img src="logo.png" width="96" alt=""></p>\n\n' + s
     else:
         logo = '<p align="center"><img src="logo.png" width="96" alt=""></p>\n\n' if os.path.exists(os.path.join(d, "logo.png")) else ""
         s = f"{logo}# {short_name(n['name'])}\n\n{block}\n"
