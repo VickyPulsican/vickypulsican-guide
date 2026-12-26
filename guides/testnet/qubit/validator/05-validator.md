@@ -1,6 +1,6 @@
 # 5. Become a validator
 
-1. **Get testnet coins:** post your **account address** (from step 3, never the key file) in the Qubit [Discord](https://discord.gg/AtBUpzhDuM).
+1. **Get testnet coins:** post your **account address** (from step 3, never the key file) in the Qubit [Discord](https://discord.gg/QTYzNhs2M9).
 2. **Check the balance** (any seed's RPC works, `<seed-ip>:10400`, or your own `127.0.0.1:10400`):
    ```bash
    export QUBIT_HOME=/var/lib/qubit/node
