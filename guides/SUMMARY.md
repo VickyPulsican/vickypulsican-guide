@@ -101,6 +101,7 @@
     * [5. Become a validator](testnet/qubit/validator/05-validator.md)
     * [6. Monitoring](testnet/qubit/validator/06-monitoring.md)
     * [7. Troubleshooting](testnet/qubit/validator/07-troubleshooting.md)
+    * [8. Upgrades](testnet/qubit/validator/08-upgrades.md)
 
 ## Archive
 
