@@ -9,7 +9,7 @@
 |---|---|
 | Role | Validator |
 | Commission | 10% |
-| Links | [Website](https://qedem.org) |
+| Links | [Website](https://qedem.org) · [X](https://x.com/qedemnetwork) · [Telegram](https://t.me/qedemnet) |
 
 ## Guides
 
