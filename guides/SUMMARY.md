@@ -102,6 +102,16 @@
     * [6. Monitoring](testnet/qubit/validator/06-monitoring.md)
     * [7. Troubleshooting](testnet/qubit/validator/07-troubleshooting.md)
     * [8. Upgrades](testnet/qubit/validator/08-upgrades.md)
+* [Qedem](testnet/qedem/README.md)
+  * [Qedem Validator](testnet/qedem/validator/README.md)
+    * [1. Requirements](testnet/qedem/validator/01-requirements.md)
+    * [2. Install](testnet/qedem/validator/02-install.md)
+    * [3. Create and configure the node](testnet/qedem/validator/03-configure.md)
+    * [4. Run the node](testnet/qedem/validator/04-run.md)
+    * [5. Become a validator](testnet/qedem/validator/05-validator.md)
+    * [6. Monitoring](testnet/qedem/validator/06-monitoring.md)
+    * [7. Troubleshooting](testnet/qedem/validator/07-troubleshooting.md)
+    * [8. Upgrades](testnet/qedem/validator/08-upgrades.md)
 
 ## Archive
 
