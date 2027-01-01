@@ -72,3 +72,5 @@ sudo systemctl enable atlasd
 ```
 
 Back up `$HOME/.atlas/config/priv_validator_key.json` offline now. It cannot be recreated from a seed phrase.
+
+> **Moving to another server:** stop and disable the old node first, then copy `priv_validator_key.json` **and** `$HOME/.atlas/data/priv_validator_state.json` (the last block you signed) from the stopped node to the new one, then start it. Take the state file fresh from the stopped node, never from an older backup, and never reset it. Never run one key on two servers.

@@ -66,7 +66,7 @@ Copy to an **offline** place (USB, password manager). Never to a public repo, a 
 | `~/.luxa/config/priv_validator_key.json` | **Is** your validator |
 | `~/.luxa/config/node_key.json` | Node identity (peer ID) |
 
-> **Never run the same `priv_validator_key.json` on two machines at the same time.** Double signing on LUXA slashes **5%** of the stake and bans the validator forever (tombstone). When moving servers, stop and disable the old node first.
+> **Never run the same `priv_validator_key.json` on two machines at the same time.** Double signing on LUXA slashes **5%** of the stake and bans the validator forever (tombstone). When moving servers, stop and disable the old node first, then copy `priv_validator_key.json` **and** `~/.luxa/data/priv_validator_state.json` (the last block you signed) from the stopped node to the new one before starting it. Take the state file fresh from the stopped node, never from an older backup, and never reset it.
 
 ## Commission changes
 

@@ -76,7 +76,7 @@ Copy these to an **offline** place (USB, password manager). Never to a public re
 | `~/.genesis/config/priv_validator_key.json` | **Is** your validator. Lose it and you lose the validator |
 | `~/.genesis/config/node_key.json` | Node identity (peer ID) |
 
-> **Never run the same `priv_validator_key.json` on two machines at the same time.** Two copies signing = double sign = slashing and a permanent ban (tombstone). When moving the validator to a new server, **stop and disable the old node first**, then start the new one.
+> **Never run the same `priv_validator_key.json` on two machines at the same time.** Two copies signing = double sign = slashing and a permanent ban (tombstone). When moving the validator to a new server, **stop and disable the old node first**, then copy `priv_validator_key.json` **and** `~/.genesis/data/priv_validator_state.json` (the last block you signed) from the stopped node to the new one, then start it. Take the state file fresh from the stopped node, never from an older backup, and never reset it.
 
 ## Jailed?
 

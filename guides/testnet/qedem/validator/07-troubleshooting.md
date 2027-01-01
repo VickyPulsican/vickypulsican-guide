@@ -20,4 +20,10 @@ ownershipd-pq tx slashing unjail --from val --chain-id qedem-testnet-1 --keyring
 
 ## Moving to another server
 
-Stop the old node and make sure it **cannot** start again (`systemctl disable --now qedemd`), then start the new one with the same `priv_validator_key.json`. Two nodes with one key at the same time = double signing.
+1. Stop the old node and make sure it **cannot** start again: `systemctl disable --now qedemd`.
+2. Only after it has stopped, copy these two files from the old server to the same paths on the new one:
+   - `$QHOME/config/priv_validator_key.json` (your signing key)
+   - `$QHOME/data/priv_validator_state.json` (the last block you signed)
+3. Start the new node.
+
+The state file protects you from double signing. Always take it fresh from the **stopped** node, never from an older backup, and never reset it. Two nodes with one key at the same time = double signing.
